@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useReducedMotion, type Variants } from "framer-motion";
+import * as m from "framer-motion/m";
 
 // Scroll-triggered reveal — content "plots in" (mask wipe or fade-up, staggered).
 // Honors reduced-motion by rendering children statically.
@@ -41,7 +42,7 @@ export default function Reveal({
       };
 
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={variants}
       initial="hidden"
@@ -49,6 +50,6 @@ export default function Reveal({
       viewport={{ once, margin: "0px 0px -12% 0px" }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

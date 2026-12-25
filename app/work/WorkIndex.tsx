@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { ArrowUpRight } from "lucide-react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -54,7 +55,7 @@ export default function WorkIndex() {
             </span>
           </MaskReveal>
         </h1>
-        <motion.p
+        <m.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -63,7 +64,7 @@ export default function WorkIndex() {
         >
           Some shipped, some still building. Each one opens — hover a row for a
           look, click through for the full sheet.
-        </motion.p>
+        </m.p>
       </header>
 
       {/* ════ the index ════ */}
@@ -113,7 +114,7 @@ export default function WorkIndex() {
         </div>
 
         {/* chasing preview — desktop only */}
-        <motion.div
+        <m.div
           aria-hidden
           className="row-preview hidden md:block"
           animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.92 }}
@@ -130,7 +131,7 @@ export default function WorkIndex() {
               )}
             </div>
           ))}
-        </motion.div>
+        </m.div>
       </section>
 
       <Footer />

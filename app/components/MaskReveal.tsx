@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useReducedMotion, type Variants } from "framer-motion";
+import * as m from "framer-motion/m";
 
 // Line-mask reveal — the signature entrance. Children rise out of an
 // overflow crop on an expo-out curve. `mount` plays immediately (hero);
@@ -49,7 +50,7 @@ export default function MaskReveal({
   };
 
   return (
-    <motion.div
+    <m.div
       className={className}
       style={crop}
       initial="hidden"
@@ -60,7 +61,7 @@ export default function MaskReveal({
             viewport: { once: true, margin: "0px 0px -8% 0px" },
           })}
     >
-      <motion.div variants={variants}>{children}</motion.div>
-    </motion.div>
+      <m.div variants={variants}>{children}</m.div>
+    </m.div>
   );
 }

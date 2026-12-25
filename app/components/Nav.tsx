@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import Magnetic from "./Magnetic";
@@ -155,7 +156,7 @@ export default function Nav() {
       {/* mobile overlay — full-bleed index */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             ref={menuRef}
             role="dialog"
             aria-modal="true"
@@ -197,7 +198,7 @@ export default function Nav() {
               </Link>
             </div>
             <span className="mono" style={{ fontSize: 11, color: "var(--fg-muted)" }}>{EMAIL}</span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

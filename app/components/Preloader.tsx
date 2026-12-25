@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 // Boot sequence — a count from 000→100 beside the giant condensed name, then
 // the whole field wipes upward. Runs once per session (sessionStorage),
@@ -60,7 +61,7 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           key="preloader"
           initial={{ clipPath: "inset(0 0 0 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -97,7 +98,7 @@ export default function Preloader() {
           {/* bottom: giant name vs counter */}
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24 }}>
             <div style={{ overflow: "hidden" }}>
-              <motion.div
+              <m.div
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -105,7 +106,7 @@ export default function Preloader() {
                 style={{ fontSize: "clamp(2.6rem,9vw,8rem)", color: "var(--fg)" }}
               >
                 Deepak Aeleni<span style={{ color: "var(--accent)" }}>.</span>
-              </motion.div>
+              </m.div>
             </div>
             <div
               className="giant"
@@ -114,7 +115,7 @@ export default function Preloader() {
               {String(count).padStart(3, "0")}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

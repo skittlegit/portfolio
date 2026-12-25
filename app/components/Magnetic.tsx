@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 // Magnetic pull for CTAs / interactive targets. The element drifts toward the
 // pointer while it's near, then springs back. No-op under reduced-motion.
@@ -33,7 +34,7 @@ export default function Magnetic({
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -41,6 +42,6 @@ export default function Magnetic({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

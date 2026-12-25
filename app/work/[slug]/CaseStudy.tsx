@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
@@ -43,7 +44,7 @@ export default function CaseStudy({ project: p, next, total }: { project: Projec
         </h1>
 
         {/* spec sheet */}
-        <motion.dl
+        <m.dl
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -67,7 +68,7 @@ export default function CaseStudy({ project: p, next, total }: { project: Projec
               </dd>
             </div>
           ))}
-        </motion.dl>
+        </m.dl>
       </header>
 
       {/* ════ media ════ */}
@@ -168,13 +169,13 @@ function ParallaxMedia({ p }: { p: Project }) {
 
   return (
     <div ref={ref} className="case-media">
-      <motion.div style={{ position: "absolute", inset: "-8% 0", y: reduce ? 0 : y }}>
+      <m.div style={{ position: "absolute", inset: "-8% 0", y: reduce ? 0 : y }}>
         {p.img ? (
           <Image
             src={p.img}
             alt={`${p.title} — screenshot`}
             fill
-            priority
+            preload
             placeholder="blur"
             sizes="92vw"
             style={{ objectFit: "cover", objectPosition: "top center" }}
@@ -183,7 +184,7 @@ function ParallaxMedia({ p }: { p: Project }) {
           /* native app — wireframe phone cover */
           <CrossmintCover />
         )}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

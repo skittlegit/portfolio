@@ -50,6 +50,7 @@ export default function Cursor() {
         hovering = nextHover;
         setState();
       }
+      if (!raf) raf = requestAnimationFrame(loop);
     };
 
     const onDown = () => { down = true; setState(); };
@@ -72,9 +73,11 @@ export default function Cursor() {
       ringPos.x += (target.x - ringPos.x) * k;
       ringPos.y += (target.y - ringPos.y) * k;
       ring.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px)`;
-      raf = requestAnimationFrame(loop);
+      // Rest once the ring has caught up; the next mousemove wakes it.
+      const settled =
+        Math.abs(target.x - ringPos.x) < 0.1 && Math.abs(target.y - ringPos.y) < 0.1;
+      raf = settled ? 0 : requestAnimationFrame(loop);
     };
-    loop();
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mousedown", onDown);

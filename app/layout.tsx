@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "./context/ThemeContext";
 import ErrorBoundary from "./components/ErrorBoundary";
+import MotionProvider from "./components/MotionProvider";
 import SmoothScroll from "./components/SmoothScroll";
 import Cursor from "./components/Cursor";
 import Preloader from "./components/Preloader";
@@ -95,13 +96,15 @@ export default function RootLayout({
       >
         <a href="#main" className="skip-link mono">Skip to content</a>
         <ThemeProvider>
-          <Background />
-          <Preloader />
-          <Cursor />
-          <Hud />
-          <SmoothScroll>
-            <ErrorBoundary>{children}</ErrorBoundary>
-          </SmoothScroll>
+          <MotionProvider>
+            <Background />
+            <Preloader />
+            <Cursor />
+            <Hud />
+            <SmoothScroll>
+              <ErrorBoundary>{children}</ErrorBoundary>
+            </SmoothScroll>
+          </MotionProvider>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

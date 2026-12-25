@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import MaskReveal from "../components/MaskReveal";
@@ -111,7 +112,7 @@ export default function AboutContent() {
         <div className="mono" style={{ borderTop: "1px solid var(--fg)", paddingTop: 14, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--fg-muted)", marginBottom: "clamp(24px,3vw,40px)" }}>
           <span style={{ color: "var(--accent)", marginRight: 10 }}>03</span>In numbers
         </div>
-        <motion.div
+        <m.div
           className="grid grid-cols-2 md:grid-cols-4"
           initial={reduce ? false : "hidden"}
           whileInView="show"
@@ -119,16 +120,16 @@ export default function AboutContent() {
           transition={{ staggerChildren: 0.06 }}
         >
           {STATS.map((s, i) => (
-            <motion.div
+            <m.div
               key={s.label}
               variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }}
               style={{ padding: "10px 0 26px", borderRight: i < 3 ? "1px solid var(--line)" : "none", paddingLeft: i > 0 ? 22 : 0 }}
             >
               <div className="numeral" style={{ fontSize: "clamp(3.4rem,9vw,7.5rem)", color: "var(--fg)" }}>{s.value}</div>
               <div className="eyebrow" style={{ marginTop: 16 }}>{s.label}</div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </section>
 
       <Footer />
